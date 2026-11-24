@@ -1,0 +1,40 @@
+{
+  "expenses": [
+    {
+      "id": "1",
+      "amount": 45.99,
+      "description": "Supermercado",
+      "category": "Comida",
+      "status": "pending",
+      "date": "2023-10-05",
+      "paymentMethod": "Efectivo"
+    },
+    {
+      "id": "2",
+      "amount": 120.50,
+      "description": "Alquiler",
+      "category": "Vivienda",
+      "status": "paid",
+      "date": "2023-10-01",
+      "paymentMethod": "Transferencia"
+    },
+    {
+      "id": "3",
+      "amount": 25.00,
+      "description": "Café",
+      "category": "Comida",
+      "status": "pending",
+      "date": "2023-10-06",
+      "paymentMethod": "Tarjeta"
+    },
+    {
+      "id": "4",
+      "amount": 300.00,
+      "description": "Viaje a playa",
+      "category": "Entretenimiento",
+      "status": "paid",
+      "date": "2023-10-15",
+      "paymentMethod": "Tarjeta"
+    }
+  ]
+}
