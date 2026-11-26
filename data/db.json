@@ -1,0 +1,13 @@
+{
+  "expenses": [
+    {
+      "title": "Arriendo Octubre",
+      "amount": 850000,
+      "category": "Comida",
+      "date": "2026-11-26",
+      "note": "",
+      "paid": true,
+      "id": 1
+    }
+  ]
+}

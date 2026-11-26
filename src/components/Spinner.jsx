@@ -1,10 +1,7 @@
-import { ClipLoader } from 'react-spinners'
+const Spinner = () => (
+  <div className="flex justify-center py-24" role="status" aria-label="Cargando">
+    <div className="h-16 w-16 rounded-full border-4 border-brand-200 border-t-brand-700 animate-spin" />
+  </div>
+);
 
-export default function Spinner({ message = 'Cargando...' }) {
-  return (
-    <div className="flex flex-col items-center justify-center py-12">
-      <ClipLoader color="#f97316" size={40} />
-      <p className="mt-4 text-gray-600">{message}</p>
-    </div>
-  )
-}
+export default Spinner;

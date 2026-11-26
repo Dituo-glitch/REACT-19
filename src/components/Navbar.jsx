@@ -1,23 +1,53 @@
-import { NavLink } from 'react-router'
+import { NavLink } from 'react-router-dom';
+import { FaWallet } from 'react-icons/fa';
+import { CURRENCIES } from '../utils/format';
+import { useSettings } from '../context/SettingsContext';
 
-export default function Navbar() {
-  const linkClass = ({ isActive }) =>
-    `inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium ${
-      isActive
-        ? 'border-orange-500 text-gray-900'
-        : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
-    }`
+const linkClass = ({ isActive }) =>
+  isActive
+    ? 'bg-brand-900 text-white hover:bg-neutral-900 rounded-md px-3 py-2'
+    : 'text-white hover:bg-neutral-900 rounded-md px-3 py-2';
+
+const Navbar = () => {
+  const { currency, setCurrency } = useSettings();
 
   return (
-    <nav className="bg-white shadow-md">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex space-x-8 h-16 items-center">
-          <NavLink to="/" end className={linkClass}>Inicio</NavLink>
-          <NavLink to="/recipes" className={linkClass}>Recetas</NavLink>
-          <NavLink to="/add-recipe" className={linkClass}>Nueva Receta</NavLink>
-          <NavLink to="/favorites" className={linkClass}>Favoritas</NavLink>
+    <nav className="bg-brand-700 border-b border-brand-500">
+      <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+        <div className="flex h-20 items-center justify-between gap-2">
+          <NavLink className="flex items-center mr-4" to="/">
+            <span className="bg-white text-brand-700 rounded-full p-2">
+              <FaWallet />
+            </span>
+            <span className="hidden md:block text-white text-2xl font-bold ml-2">
+              Mis Gastos
+            </span>
+          </NavLink>
+
+          <div className="flex items-center space-x-2">
+            <NavLink to="/" end className={linkClass}>
+              Inicio
+            </NavLink>
+            <NavLink to="/add" className={linkClass}>
+              Añadir gasto
+            </NavLink>
+            <select
+              aria-label="Moneda"
+              value={currency}
+              onChange={(e) => setCurrency(e.target.value)}
+              className="rounded-md px-2 py-2 text-sm"
+            >
+              {CURRENCIES.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
       </div>
     </nav>
-  )
-}
+  );
+};
+
+export default Navbar;
